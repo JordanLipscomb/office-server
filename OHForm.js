@@ -67,7 +67,7 @@ app.post('/officehours', async (req, res) => {
         let selectedPerson = findPersonnelEmail(selectPerson)
         // Compose email
         const mailOptions = {
-            from: 'OfficeHours@net5056.net.ucf.edu',
+            from: 'gaim-no-reply@ucf.edu',
             to: `${selectedPerson}`,
             cc: `${NID}@ucf.edu`,
             subject: 'Office Hours Sign-in',
@@ -91,6 +91,12 @@ app.post('/officehours', async (req, res) => {
         }
         // Set up Nodemailer transporter
         const transporter = nodemailer.createTransport({
+            // service: 'ucfsmtp.mail.ucf.edu',
+            // port: 25
+            // auth: {
+            //     user: 'jo329557@ucf.edu',
+            //     pass: ''
+            // }
             host: 'localhost',
             port: 25,
             tls: {

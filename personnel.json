@@ -1,93 +1,87 @@
 {
     "GaIM_Professors": [
         {
-            "ohID": "gaim1",
+            "ohID": "gaimPetS",
             "firstName": "Peter",
             "lastName": "Smith",
-            "email": "jordan.lipscomb@ucf.edu"
+            "email": "peter.smith@ucf.edu"
         },
         {
-            "ohID": "gaim2",
+            "ohID": "gaimJohM",
             "firstName": "John",
             "lastName": "Murray",
-            "email": "jordan.lipscomb@ucf.edu"
+            "email": "jtm@ucf.edu"
         },
         {
-            "ohID": "gaim3",
+            "ohID": "gaimMaxC",
             "firstName": "Max",
             "lastName": "Croft",
-            "email": "jordan.lipscomb@ucf.edu"
+            "email": "max.croft@ucf.edu"
         },
         {
-            "ohID": "gaim4",
+            "ohID": "gaimMadD",
             "firstName": "Madeline",
             "lastName": "Davis",
-            "email": "jordan.lipscomb@ucf.edu"
+            "email": "madeline.davis@ucf.edu"
         },
         {
-            "ohID": "gaim5",
+            "ohID": "gaimMarH",
             "firstName": "Maria",
             "lastName": "Harrington",
-            "email": "jordan.lipscomb@ucf.edu"
+            "email": "maria.harrington@ucf.edu"
         },
         {
-            "ohID": "gaim6",
+            "ohID": "gaimTayH",
             "firstName": "Taylor",
             "lastName": "Howard",
-            "email": "jordan.lipscomb@ucf.edu"
+            "email": "ta426021@ucf.edu"
         },
         {
-            "ohID": "gaim7",
+            "ohID": "gaimNicH",
             "firstName": "Nicholas",
             "lastName": "Hunter",
-            "email": "jordan.lipscomb@ucf.edu"
+            "email": "nicholas.hunter@ucf.edu"
         },
         {
-            "ohID": "gaim8",
+            "ohID": "gaimKenM",
             "firstName": "Kenneth",
             "lastName": "Morrison",
-            "email": "jordan.lipscomb@ucf.edu"
+            "email": "ke157461@ucf.edu"
         },
         {
-            "ohID": "gaim9",
+            "ohID": "gaimMatM",
             "firstName": "Matthew",
             "lastName": "Mosher",
-            "email": "jordan.lipscomb@ucf.edu"
+            "email": "matthew.mosher@ucf.edu"
         },
         {
-            "ohID": "gaim10",
+            "ohID": "gaimDanN",
             "firstName": "Daniel",
             "lastName": "Novatnak",
-            "email": "jordan.lipscomb@ucf.edu"
+            "email": "dan.novatnak@ucf.edu"
         },
         {
-            "ohID": "gaim11",
+            "ohID": "gaimSerS",
             "firstName": "Sercan",
             "lastName": "Sengun",
-            "email": "jordan.lipscomb@ucf.edu"
+            "email": "sercan.sengun@ucf.edu"
         },
         {
-            "ohID": "gaim12",
+            "ohID": "gaimGidS",
             "firstName": "Gideon",
             "lastName": "Shbeeb",
-            "email": "jordan.lipscomb@ucf.edu"
+            "email": "gideon@ucf.edu"
         },
         {
-            "ohID": "gaim13",
-            "firstName": "Daria",
-            "lastName": "Sinyagovskaya",
-            "email": "jordan.lipscomb@ucf.edu"
-        },
-        {
-            "ohID": "gaim14",
+            "ohID": "gaimTySt",
             "firstName": "Ty",
             "lastName": "Stude",
-            "email": "jordan.lipscomb@ucf.edu"
+            "email": "tyrone.stude@ucf.edu"
         }
     ],
     "NSCM_Downtown_Staff": [
         {
-            "ohID": "nscm1",
+            "ohID": "nscmJorL",
             "firstName": "Jordan",
             "lastName": "Lipscomb",
             "email": "jordan.lipscomb@ucf.edu"
