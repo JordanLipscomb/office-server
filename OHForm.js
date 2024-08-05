@@ -72,19 +72,12 @@ app.post('/officehours', async (req, res) => {
             cc: `${NID}@ucf.edu`,
             subject: 'Office Hours Sign-in',
             html: `
-                <body style="
-                    background-color: rgba(255, 201, 6);
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                ">
-                    <div style="
-                        text-align: left;
-                    ">
+                <body style="display: flex; flex-direction: column; align-items: center;">
+                    <div style="text-align: left;">
                         <p><strong>NID:</strong> ${NID}</p>
                         <p><strong>Name:</strong> ${name}</p>
                         <p><strong>Message:</strong> ${message}</p>
-                        <p><strong>Server time:</strong> ${serverTime}</p>
+                        <p style="padding-top: 20px; font-size: .75rem;">${serverTime}</p>
                     </div>
                 </body>
             `
