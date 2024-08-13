@@ -36,7 +36,7 @@ app.post('/officehours', async (req, res) => {
     try {
         // Get personnel and SG data from json files
         personnel = readPersonnelData()
-        //Extract Credentials
+        // Extract Credentials
         let sGdata = readSGData()
         // Parse form data from request HTML body
         const {
