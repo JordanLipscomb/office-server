@@ -16,6 +16,7 @@ app.use(bodyParser.urlencoded({ extended: true }))
 // Serve the HTML form
 app.get('/officehours', async (req, res) => {
     try {
+        readSGData()
         // Get personnel data from json file
         personnel = readPersonnelData()
         // Read the HTML file
@@ -33,8 +34,10 @@ app.get('/officehours', async (req, res) => {
 // Handle form submission and send email
 app.post('/officehours', async (req, res) => {
     try {
-        // Get personnel data from json file
+        // Get personnel and SG data from json files
         personnel = readPersonnelData()
+        //Extract Credentials
+        let sGdata = readSGData()
         // Parse form data from request HTML body
         const {
             NID,
@@ -84,15 +87,13 @@ app.post('/officehours', async (req, res) => {
         }
         // Set up Nodemailer transporter
         const transporter = nodemailer.createTransport({
-            // service: 'ucfsmtp.mail.ucf.edu',
-            // port: 25
-            // auth: {
-            //     user: 'jo329557@ucf.edu',
-            //     pass: ''
-            // }
-            host: 'localhost',
+            service: 'smtp.sendgrid.net',
             port: 25,
-            tls: {
+            auth: {
+                user: JSON.stringify(sGdata.sGuser),
+                pass: JSON.stringify(sGdata.sGpass)
+            },
+            tls:{
                 rejectUnauthorized: false
             }
         })
@@ -132,13 +133,28 @@ function validateFormData(NID, name, selectPerson, message) {
     }
 }
 
-// Rread the list of personnel from the JSON file asynchronously
+// Read the list of personnel from the JSON file asynchronously and sendGrid credentials
 function readPersonnelData() {
     try {
         const personnelData = fs.readFileSync(path.join(path.resolve() + '/personnel.json'), 'utf8')
+        // Return pasrsed personnel data
         return JSON.parse(personnelData)
     } catch (err) {
         console.error('Personnel read', err)
+        throw err
+    }
+}
+
+// Read the list of personnel from the JSON file asynchronously and sendGrid credentials
+function readSGData() {
+    try {
+         // Read json file of sendGrid credentials
+         const OHsendGridData = fs.readFileSync(path.join(path.resolve(), '/UCFtheme/OHsendGrid.json'), 'utf8');
+        //  Return pasrsed SG data
+        //  console.log(OHsendGridData)
+         return JSON.parse(OHsendGridData)
+    } catch (err) {
+        console.error('SG Data read', err)
         throw err
     }
 }
