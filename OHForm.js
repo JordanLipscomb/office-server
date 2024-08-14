@@ -133,7 +133,7 @@ function validateFormData(NID, name, selectPerson, message) {
     }
 }
 
-// Read the list of personnel from the JSON file asynchronously and sendGrid credentials
+// Read the list of personnel from the JSON file asynchronously
 function readPersonnelData() {
     try {
         const personnelData = fs.readFileSync(path.join(path.resolve() + '/personnel.json'), 'utf8')
@@ -145,7 +145,7 @@ function readPersonnelData() {
     }
 }
 
-// Read the list of personnel from the JSON file asynchronously and sendGrid credentials
+// Read the list sendGrid credentials from the JSON file asynchronously
 function readSGData() {
     try {
          // Read json file of sendGrid credentials
