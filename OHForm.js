@@ -241,5 +241,5 @@ async function getCurrentTime() {
 
 // Start the server
 app.listen(port, () => {
-    console.log(`Server running at https://net5056.gaim.ucf.edu/officehours`)
+    console.log(`Server running at https://net5056.gaim.ucf.edu/`)
 })
