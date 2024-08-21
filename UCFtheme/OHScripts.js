@@ -22,7 +22,7 @@ let inactivityTime = function () {
     // Action to perform after inactivity period
     function triggerInactivity() {
         // Redirect to the desired page
-        window.location.href = "https://perforce.gaim.ucf.edu/officehours";
+        window.location.href = "https://net5056.gaim.ucf.edu/officehours";
     }
 
     // Event listeners for user activity
