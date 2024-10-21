@@ -87,23 +87,24 @@ app.post('/officehours', async (req, res) => {
         }
         // Set up Nodemailer transporter
         const transporter = nodemailer.createTransport({
-            service: 'smtp.sendgrid.net',
-            port: 25,
+            host: 'smtp.sendgrid.net',
+            port: 587,
             auth: {
-                user: JSON.stringify(sGdata.sGuser),
-                pass: JSON.stringify(sGdata.sGpass)
+                user: sGdata.sGuser,
+                pass: sGdata.sGpass
             },
+            secure: false,
             tls:{
                 rejectUnauthorized: false
             }
         })
         // Send email
         await transporter.sendMail(mailOptions)
-        // Send HTML file as response
+        // Send HTML file as response to user
         const sendHtml = await readFile(path.join(path.resolve() + '/emailSent.html'), 'utf8')
         res.send(sendHtml)
         // Checks what data is used to send the e-mail in the browser.
-        // res.send(mailOptions)
+        //res.send(mailOptions)
     } catch (err) {
         console.error('OH POST', err)
         throw err

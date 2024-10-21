@@ -2,6 +2,11 @@
 let searchQuery = '';  // Store the user's search query
 let timeout = null;    // Reset the search query after a short delay
 
+function stopEnterKey(event) {
+    if (event.key === 'Enter') {
+        event.preventDefault();
+    }
+}
 // Simple character count function for the meassage textbox
 function updateCharCount() {
     var textarea = document.getElementById('message');
@@ -60,9 +65,10 @@ function charSearch(e, selectElement){
 }
 // Ensure the DOM is fully loaded
 document.addEventListener('DOMContentLoaded', function() {
-    // Char counter
+    // Char counter and stop enter key
     var textarea = document.getElementById('message');
     textarea.addEventListener('input', updateCharCount);
+    textarea.addEventListener('keydown', stopEnterKey);
     // Page refresh
     inactivityTime();
     // Search by typing
