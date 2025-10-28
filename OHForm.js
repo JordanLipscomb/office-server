@@ -46,7 +46,13 @@ app.post('/officehours', async (req, res) => {
             message
         } = req.body
         // Validate form data
-        const validationError = validateFormData(NID, name, selectPerson, message)
+        const trimmedFormData = {
+            NID: NID.trim(),
+            name: name.trim(),
+            message: message.trim()
+        }
+        console.log (trimmedFormData)
+        const validationError = validateFormData(trimmedFormData.NID, trimmedFormData.name, selectPerson, trimmedFormData.message)
         if (validationError) {
             // Read the HTML file
             const htmlErr = await readFile(path.join(path.resolve() + '/index.html'), 'utf8')
@@ -55,9 +61,15 @@ app.post('/officehours', async (req, res) => {
             // Inject the personnel.json list into the HTML
             modifiedHtmlErr = modifiedHtmlErr.replace('<!--PERSONNEL_LIST-->', generateDropdownOptions(personnel))
             // Inject previously entered form values
-            modifiedHtmlErr = modifiedHtmlErr.replace('name="NID" placeholder="ab123456"', `name="NID" value="${NID}" placeholder="ab123456"`)
-            modifiedHtmlErr = modifiedHtmlErr.replace('name="name" placeholder="Jane Doe"', `name="name" value="${name}" placeholder="Jane Doe"`)
-            modifiedHtmlErr = modifiedHtmlErr.replace('maxlength="250"></textarea>', `maxlength="250">${message}</textarea>`)
+            if (trimmedFormData.NID !== undefined) {
+            modifiedHtmlErr = modifiedHtmlErr.replace(`name="NID" placeholder="ab123456"`, `name="NID" value="${trimmedFormData.NID}" placeholder="ab123456"`)
+            }
+            if (trimmedFormData.name !== undefined) {
+            modifiedHtmlErr = modifiedHtmlErr.replace(`name="name" placeholder="Jane Doe"`, `name="name" value="${trimmedFormData.name}" placeholder="Jane Doe"`)
+            }
+            if (trimmedFormData.message !== undefined) {
+            modifiedHtmlErr = modifiedHtmlErr.replace(`<textarea id="message" name="message" placeholder="Describe what you want to discuss."></textarea>`, `<textarea id="message" name="message" placeholder="Describe what you want to discuss.">${trimmedFormData.message}</textarea>`)
+            }
             // Form validation error messages
             const formError = console.error('Form data error:', modifiedHtmlErr)
             // Send form error message
@@ -79,7 +91,7 @@ app.post('/officehours', async (req, res) => {
                     <div style="text-align: left;">
                         <p><strong>NID:</strong> ${NID}</p>
                         <p><strong>Name:</strong> ${name}</p>
-                        <p><strong>Message:</strong> ${message}</p>
+                        <p><strong>Topic:</strong> ${message}</p>
                         <p style="padding-top: 20px; font-size: .75rem;">${serverTime}</p>
                     </div>
                 </body>
@@ -116,16 +128,16 @@ function validateFormData(NID, name, selectPerson, message) {
     try {
         const nidPattern = /^[a-z]{2}\d{6}$/
         if (!nidPattern.test(NID)) {
-            return `<p class="formERR">* NID must be 2 letters followed by 6 numbers. *<p>`
+            return `<p class="formERR">* Your NID must be 2 letters followed by 6 numbers. *</p>`
         }
         if (typeof name !== 'string' || name.length > 40 || name.length < 1) {
-            return `<p class="formERR">* Name must be between 1 and 40 characters long. *</p>`
+            return `<p class="formERR">* Your Name must be between 1 and 40 characters long. *</p>`
         }
         if (selectPerson === 'defa1') {
             return `<p class="formERR">* Please select a professor. *</p>`
         }
-        if (typeof message !== 'string' || message.length > 250) {
-            return `<p class="formERR">* Message must be no more than 250 characters. *</p>`
+        if (typeof message !== 'string' || message.length < 1 || message.length > 250) {
+            return `<p class="formERR">* A topic is required and must be no more than 250 characters. *</p>`
         }
         return null
     } catch (err) {

@@ -14,15 +14,15 @@
     <form action="https://net5056.gaim.ucf.edu/officehours" method="post">
             <!--VALIDATE_FORM-->
         <label for="NID">Your NID:</label>
-        <input type="text" name="NID" placeholder="ab123456" required pattern="[a-z]{2}[0-9]{6}" required>
+        <input type="text" name="NID" placeholder="ab123456">
         <label for="name">Your Name:</label>
-        <input type="text" name="name" placeholder="Jane Doe" maxlength="40" required>
+        <input type="text" name="name" placeholder="Jane Doe">
         <label for="selectPerson">Professor:</label>
-        <select id="selectPerson" name="selectPerson" required>
+        <select id="selectPerson" name="selectPerson">
             <!--PERSONNEL_LIST-->
         </select>
-        <label for="message">Message:</label>
-        <textarea id="message" name="message" placeholder="Optional message here" maxlength="250"></textarea>
+        <label for="message">Topic:</label>
+        <textarea id="message" name="message" placeholder="Describe what you want to discuss."></textarea>
         <div class="char-count" id="charCount">0/250</div>
         <button type="submit">Submit</button>
     </form>
