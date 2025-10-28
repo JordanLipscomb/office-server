@@ -29,7 +29,7 @@ form select option {
     border-radius: 5px; /* Rounded corners */
 }
 form select, form label, form input{
-    width: 50%;
+    width: 55%;
 }
 textarea {
     height: 150px; /* Set default height */

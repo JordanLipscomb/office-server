@@ -68,7 +68,7 @@ app.post('/officehours', async (req, res) => {
             modifiedHtmlErr = modifiedHtmlErr.replace(`name="name" placeholder="Jane Doe"`, `name="name" value="${trimmedFormData.name}" placeholder="Jane Doe"`)
             }
             if (trimmedFormData.message !== undefined) {
-            modifiedHtmlErr = modifiedHtmlErr.replace(`<textarea id="message" name="message" placeholder="Describe what you want to discuss."></textarea>`, `<textarea id="message" name="message" placeholder="Describe what you want to discuss.">${trimmedFormData.message}</textarea>`)
+            modifiedHtmlErr = modifiedHtmlErr.replace(`<textarea id="message" name="message" placeholder="Describe what you want to discuss." maxlength="250"></textarea>`, `<textarea id="message" name="message" placeholder="Describe what you want to discuss." maxlength="250">${trimmedFormData.message}</textarea>`)
             }
             // Form validation error messages
             const formError = console.error('Form data error:', modifiedHtmlErr)
