@@ -57,7 +57,7 @@ app.post('/officehours', async (req, res) => {
             // Read the HTML file
             const htmlErr = await readFile(path.join(path.resolve() + '/index.html'), 'utf8')
             // Inject form validation
-            let modifiedHtmlErr = htmlErr.replace('<!--VALIDATE_FORM-->', validationError)
+            let modifiedHtmlErr = htmlErr.replace('<!--injValid-->', validationError)
             // Inject the personnel.json list into the HTML
             modifiedHtmlErr = modifiedHtmlErr.replace('<!--PERSONNEL_LIST-->', generateDropdownOptions(personnel))
             // Inject previously entered form values
@@ -128,16 +128,16 @@ function validateFormData(NID, name, selectPerson, message) {
     try {
         const nidPattern = /^[a-z]{2}\d{6}$/
         if (!nidPattern.test(NID)) {
-            return `<p class="formERR">* Your NID must be 2 letters followed by 6 numbers. *</p>`
+            return `<p class="formERR injname">* Your NID must be 2 letters followed by 6 numbers. *</p>`
         }
         if (typeof name !== 'string' || name.length > 40 || name.length < 1) {
-            return `<p class="formERR">* Your Name must be between 1 and 40 characters long. *</p>`
+            return `<p class="formERR injname">* Your Name must be between 1 and 40 characters long. *</p>`
         }
         if (selectPerson === 'defa1') {
-            return `<p class="formERR">* Please select a professor. *</p>`
+            return `<p class="formERR injname">* Please select a professor. *</p>`
         }
         if (typeof message !== 'string' || message.length < 1 || message.length > 250) {
-            return `<p class="formERR">* A topic is required and must be no more than 250 characters. *</p>`
+            return `<p class="formERR injname">* A topic is required and must be no more than 250 characters. *</p>`
         }
         return null
     } catch (err) {
