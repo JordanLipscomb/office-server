@@ -101,6 +101,7 @@ app.post('/officehours', async (req, res) => {
         const transporter = nodemailer.createTransport({
             host: 'smtp.sendgrid.net',
             port: 587,
+            // port: 25,
             auth: {
                 user: sGdata.sGuser,
                 pass: sGdata.sGpass
